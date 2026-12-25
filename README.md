@@ -41,7 +41,7 @@ The course defines the domain: **E-Commerce & Marketing Automation**. The compan
 | [capstone/](capstone/) | [Architecture document](capstone/architecture-document.pdf) and [walkthrough slides](capstone/walkthrough-slides.pdf). |
 | [poc/](poc/) | A small working version of [every component](poc/README.md#components), with 10 test cases ([latest results](poc/eval_report.md)). |
 
-**Demo video:** being recorded, link coming shortly
+**Demo video:** [Walkthrough (4:46)](https://drive.google.com/file/d/1MJlwog6U8Ipqbl71b7VQUaD-kkn4H4Y1/view?usp=sharing) · [Full version (10:43)](https://drive.google.com/file/d/1g1f4bIxksLLU2OT-hJhI1sx1HofleAjo/view?usp=sharing)
 
 **Earlier version:** the original Session 1 work is on the [session-1 branch](https://github.com/samaaessa/ai-architecture-portfolio/tree/session-1).
 
@@ -54,4 +54,4 @@ The course defines the domain: **E-Commerce & Marketing Automation**. The compan
 | D. Security, evals and feedback loop | [Done](docs/04-security-evals-feedback.md) |
 | E. Agentic-ready extension hooks | [Done](docs/05-agentic-hooks.md) |
 | Runnable PoC | [100% of the 10 test cases passed](poc/eval_report.md) |
-| Demo video | In progress |
+| Demo video | Done |
