@@ -53,5 +53,5 @@ The course defines the domain: **E-Commerce & Marketing Automation**. The compan
 | C. Data, context and capacity sizing | [Done](docs/03-data-context-capacity.md) |
 | D. Security, evals and feedback loop | [Done](docs/04-security-evals-feedback.md) |
 | E. Agentic-ready extension hooks | [Done](docs/05-agentic-hooks.md) |
-| Runnable PoC | [10 of 10 test cases passed](poc/eval_report.md) |
+| Runnable PoC | [100% of the 10 test cases passed](poc/eval_report.md) |
 | Demo video | In progress |
