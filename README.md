@@ -1,43 +1,53 @@
 # AI Architecture Portfolio
 
-My work for the **AI Architecture Design** course: one scenario, designed end to end, one session at a time.
+My capstone for the **AI Architecture Design** course (MLOps MENA Academy): one scenario, designed end to end.
+
 ## Scenario
-The course defines the use case: **Marketing Automation with AI & Agents**. The company, goals and numbers below are my own assumptions, so the decisions have something concrete to trade off against.
+The course defines the domain: **E-Commerce & Marketing Automation**. The company, goals and numbers below are my own assumptions, so the decisions have something concrete to trade off against.
 
-**The company:** a fictional e-commerce retailer selling online in **Egypt and Saudi Arabia**, with about **2 million customers**. Marketers run campaigns on **email, SMS, WhatsApp and app push / in-app**.
+**The company:** a fictional e-commerce retailer selling online in **Egypt and Saudi Arabia**, with about **2 million customers**.
 
-**The problem:** every campaign needs copy in Arabic and English, adapted for each market and channel. Writing it takes days, and results are reviewed too late to improve the next campaign.
+**The problem:** customers wait for support to answer questions about policies and refunds, and everyone sees the same products whatever they are interested in.
 
 **What the AI does**
-- **Content agent:** turns a marketer's brief into on-brand message variants per segment, market, language and channel, using the brand guide, product catalogue and past campaigns.
-- **Analysis agent:** reads campaign results and recommends what to test next and where to shift budget.
+- **Policy and refund assistant:** answers questions in Arabic and English from approved policy documents, checks the logged-in customer's own order, and submits a refund request.
+- **Recommendations:** suggests products in real time while the customer browses.
 
-**What stays with people and existing tools:** marketers choose the audience in the CRM, approve every message, and send it from the current campaign tools. The agents never send anything.
+**What stays with people:** a support agent approves or rejects every refund request.
+
+**Planned for Round 2:** agents that draft marketing campaigns, with a marketer approving every message.
 
 ## Business goals
 | ID | Goal | Target (12 months) |
 |----|------|--------------------|
-| G1 | **Grow campaign revenue** (top priority) | +15% campaign-attributed revenue |
-| G2 | Launch campaigns faster | Brief-to-send from ~10 days to 2 days or less |
-| G3 | Keep customer trust and comply in both countries | Zero privacy incidents; unsubscribe rate no higher than today |
-| G4 | Keep AI cost predictable | AI cost at most 2% of campaign-attributed revenue |
+| G1 | **Grow revenue** (top priority) | +15% revenue per customer compared with the holdout group |
+| G2 | Resolve policy and refund questions faster | 60% resolved without waiting for a person |
+| G3 | Keep customer trust and comply in both countries | Zero privacy incidents |
+| G4 | Keep AI cost predictable | Monthly AI cost within 10% of plan |
 
 ## Assumptions
-- **Hybrid hosting:** customer data (CRM, orders) stays on-premises, in a data centre in each country: Egyptian customer data in Egypt, Saudi customer data in Saudi Arabia. The new AI platform runs in the cloud.
+- **Hosting:** customer data, the model, the databases and the logs run in each country: Egyptian customer data in Egypt, Saudi customer data in Saudi Arabia.
 - **Two privacy laws:** Egypt's Personal Data Protection Law (Law No. 151 of 2020) and Saudi Arabia's PDPL. Both restrict sending personal data abroad.
-- **Languages:** Arabic, with tone adapted for Egyptian and Saudi audiences, plus English.
+- **Languages:** Arabic, including Egyptian and Saudi dialects, plus English.
 - **Team:** a large platform team that can run its own infrastructure, including self-hosted models.
 - All numbers are illustrative course targets, not real company data.
 
 ## How to read this repo
 | Folder | What's inside |
 |--------|---------------|
-| [docs/](docs/) | One page per session. Start with [01-framing.md](docs/01-framing.md). |
+| [docs/](docs/) | The design, section by section. Start with [01-framing.md](docs/01-framing.md). |
 | [adr/](adr/) | Architecture Decision Records, one decision per file. |
-| [diagrams/](diagrams/) | Exported PNG/SVG plus the editable `.drawio` sources. |
-| [capstone/](capstone/) | Final architecture (PDF) and slides. |
+| [diagrams/](diagrams/) | Exported images plus the editable `.drawio` sources. |
+| [capstone/](capstone/) | Final architecture document and slides (PDF). |
+
+**Earlier version:** the original Session 1 work is on the [session-1 branch](https://github.com/samaaessa/ai-architecture-portfolio/tree/session-1).
 
 ## Progress
-| Session | Topic | Deliverables |
-|---------|-------|--------------|
-| 1 | Framing & governance | [Governance pack](docs/01-framing.md) (in progress): principles drafted; ADRs, ARB checklist and diagram to do |
+| Section | Status |
+|---------|--------|
+| A. Framing, governance and ADRs | [Drafted](docs/01-framing.md) |
+| B. Architecture and C4 diagrams | To do |
+| C. Data, context and capacity sizing | To do |
+| D. Security, evals and feedback loop | To do |
+| E. Agentic-ready extension hooks | To do |
+| Runnable PoC and demo video | To do |

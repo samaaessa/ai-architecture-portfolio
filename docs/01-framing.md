@@ -1,46 +1,62 @@
-# Session 1 – Governance Pack: Marketing Automation with AI & Agents
+# Section A – Framing, Governance and ADRs
 
-> **Status: work in progress.** P2 and P3 are done. P1, P4, the ADRs, the ARB checklist and the diagram are still to do.
+Goals G1–G4 are defined in the [README](../README.md#business-goals). All targets are course assumptions.
 
-The principles, decisions and review checklist our Architecture Review Board (ARB) uses before this system goes live. Goals G1–G4 are defined in the [README](../README.md#business-goals).
+## 1. Ranked quality requirements (NFRs)
 
-## 1. Architecture principles
+When two requirements conflict, the higher one wins.
 
-### P1 – Success metrics are agreed before we build *(draft)*
-- **Goal:** G1 Grow campaign revenue
-- **Why:** _to do_
-- **Implication:** _to do_
-- **Open questions:**
-  - How do we prove extra revenue came from AI-written campaigns and not from the season? Compare with last year, or keep a holdout group in every campaign?
-  - Do we measure only before launch and each season, or also every time a prompt or model changes?
-  - Finish: "We don't launch an AI-written campaign unless ___ and ___." (two things we can measure)
+| Rank | Requirement | Target | Example of the ranking at work |
+|---|---|---|---|
+| 1 | Privacy | No customer data leaves its country; no customer sees another's data | We reject an external API as fallback, even though it would improve availability |
+| 2 | Correct answers | At least 90% on the golden set; every policy answer cites its source | The assistant says "I don't know" and offers a person instead of guessing |
+| 3 | Availability | 99.5% monthly, including the fallback | We pay for a second, CPU-based assistant |
+| 4 | Speed | P95 of 2 s to the first words, 6 s to the full answer | We accept a reranking step because it improves answers |
+| 5 | Cost | Inside the limit set for every request | We accept idle GPU time in return for control |
 
-### P2 – Agents draft, adapt and analyse; people choose the audience, approve and send
-- **Goal:** G2 Launch campaigns faster, G3 Keep customer trust
-- **Why:** Sending is unrecoverable: if an agent sends without human review, one mistake reaches 2 million customers at once and can't be undone, damaging our brand image.
-- **Implication:** Agents have no access to the send function; they can only save drafts. A marketer reviews the drafts and sends the approved ones from the campaign tool.
+## 2. Architecture principles
+
+### P1 – Success metrics are agreed before we build
+- **Goal:** G1 Grow revenue
+- **Why:** Sales change from year to year with financial, economic and even political circumstances, so comparing with last year can't show what the AI did.
+- **Implication:** A small random holdout group gets no AI features, and we compare the two groups over the same period. Nothing launches without a holdout group and a passing eval score.
+
+### P2 – The assistant prepares; people decide
+- **Goal:** G2 Resolve questions faster, G3 Keep customer trust
+- **Why:** A wrong refund decision costs money and trust, and is hard to reverse.
+- **Implication:** The assistant can collect details and submit a request. It has no tool that approves a refund or changes an order. A support agent decides.
 
 ### P3 – We never move personal customer data out of the customer's country
 - **Goal:** G3 Keep customer trust and comply in both countries
 - **Why:** If customer data leaks, we lose customer trust and face fines, and even prison, under both countries' data protection laws.
-- **Implication:** Agents only see groups and totals, never individual customers. Every prompt passes through a guardrail that blocks any PII before it reaches the model. Customer data stays in a data centre in its own country.
+- **Implication:** Model, databases and logs run in each country. The assistant sees only the logged-in customer's own order. A guardrail removes personal data the model doesn't need, and logs are masked.
 
-### P4 – Cost *(to do)*
+### P4 – Every request has a limit
 - **Goal:** G4 Keep AI cost predictable
-- **Note:** "Use open-source models" is a decision, not a principle, so it moves to ADR-0001 as one of the options.
-- **Open question:** What rule keeps AI cost predictable whichever model we choose, API or open-source?
+- **Why:** Without a limit, one long chat or an abusive user can use up the GPU capacity everyone shares.
+- **Implication:** The LLM gateway enforces a token and spending limit on every request, and a rate limit per customer. This holds for any model we choose.
 
-## 2. Architecture decisions *(to do)*
-Three ADRs in [adr/](../adr/), each with options, trade-offs and the decision, linked to the principles above.
-- ADR-0001: managed LLM API vs self-hosted open-source model (from the P4 discussion)
-- ADR-0002: _to choose_ (e.g. vector database)
-- ADR-0003: _to choose_ (e.g. real-time vs batch generation)
+## 3. Architecture decisions
 
-## 3. ARB checklist *(to do)*
-Checks, each with the evidence it needs, for security, privacy (PDPL in Egypt and Saudi Arabia), evals, cost and human oversight.
+| ADR | Decision | What we give up |
+|---|---|---|
+| [0001](../adr/0001-llm-hosting.md) | Self-host an open-source LLM in each country | Idle GPU cost; outages are ours to fix |
+| [0002](../adr/0002-vector-database.md) | Separate vector database; chat history in PostgreSQL | Two systems to keep in sync |
+| [0003](../adr/0003-gpu-outage-fallback.md) | Structured assistant on CPU when the GPUs are down | Fewer features during an outage |
+| [0004](../adr/0004-refund-approval.md) | The assistant submits refund requests; a person approves | Slower than automatic refunds |
 
-## 4. Diagram *(to do)*
-One draw.io diagram in [diagrams/](../diagrams/), exported as PNG next to its `.drawio` source.
+## 4. ARB and PDPL checklist
 
-## 5. Automated guardrail *(optional, to do)*
-A CI check, or an agent that reviews a design against the principles.
+Nothing goes live while an item is open. Every tick needs its evidence.
+
+| Area | Check | Evidence |
+|---|---|---|
+| Security | ☐ Tools take the customer ID from the login session, never from the chat | Test: asking for another customer's order fails |
+| Security | ☐ Prompt injection in chats and documents is blocked | Red-team results |
+| Privacy (PDPL) | ☐ Model, databases, logs and backups stay in the customer's country | Deployment map per country |
+| Privacy (PDPL) | ☐ Personal data is masked in logs and never stored in the vector database | Masking test, index scan |
+| Privacy (PDPL) | ☐ Lawful basis, retention period and deletion process are defined | Sign-off by the data protection officer |
+| Evals | ☐ Golden set passes in Arabic and English before every release | Eval report |
+| Cost | ☐ The gateway enforces the limit on every request | Load test |
+| Human oversight | ☐ Only a support agent can approve a refund | Permission test |
+| Availability | ☐ The fallback works with the GPUs switched off | Failover drill |
