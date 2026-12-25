@@ -8,7 +8,7 @@ Day 1 has one assistant and three tools. These hooks let Round 2 add agents with
 |---|---|---|---|
 | `get_my_order` | Read-only | order ID | Assistant, for the logged-in customer only |
 | `get_my_refund_requests` | Read-only | none | Assistant, for the logged-in customer only |
-| `submit_refund_request` | Creates a `pending` request, changes nothing else | order ID, reason | Assistant, for the logged-in customer only |
+| `submit_refund_request` | Creates a `pending` request once the customer confirms, changes nothing else | order ID, reason | Assistant, for the logged-in customer only |
 | `decide_refund_request` | Changes a request | request ID, decision | **Support Agent only.** The assistant doesn't have this tool. |
 
 ```json

@@ -1,6 +1,6 @@
 # ADR-0003: Fall back to a structured assistant when the GPUs are down
 
-**Status:** Proposed · **Principles:** P2, P3 · **Top NFR:** availability
+**Status:** Accepted (25 December 2026) · **Principles:** P2, P3 · **Top NFR:** availability
 
 ## Context
 We host the model ourselves (ADR-0001), so a GPU outage is our problem to solve. The fallback must not depend on the thing that failed.

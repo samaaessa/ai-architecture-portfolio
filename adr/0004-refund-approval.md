@@ -1,6 +1,6 @@
 # ADR-0004: The assistant submits refund requests; a person approves them
 
-**Status:** Proposed · **Principles:** P2 · **Top NFR:** correct answers
+**Status:** Accepted (25 December 2026) · **Principles:** P2 · **Top NFR:** correct answers
 
 ## Context
 Customers will ask for refunds in chat. A refund moves money, and a wrong or manipulated approval is hard to reverse.

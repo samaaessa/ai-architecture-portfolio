@@ -47,5 +47,7 @@ Paste the key after `GEMINI_API_KEY=` in `.env`. That file is ignored by Git and
 - **The model is Gemini, not self-hosted.** Only made-up data is sent, so it doesn't break the rule that real customer data stays in its country.
 - **The judge** is a different Gemini model. The design uses a different model family.
 - **The guardrail** knows common attack phrases, so a clever one could pass. The stronger protection is permissions: the assistant has no way to approve a refund or open another customer's order.
+- **The Fallback Assistant** covers policies, order status and refund status. The design ([ADR-0003](../adr/0003-gpu-outage-fallback.md)) also lets it submit refund requests with a fixed form; here it offers a support agent instead.
+- **Offering a support agent** is only a message, because no live chat with a person is connected.
 - **One process** runs both countries, separated by a filter. The design runs a separate region for each.
 - **The model returns an intent** and the code runs the matching tool; it doesn't call tools itself.

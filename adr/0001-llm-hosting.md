@@ -1,6 +1,6 @@
 # ADR-0001: Self-host an open-source LLM
 
-**Status:** Proposed · **Principles:** P3, P4 · **Top NFR:** privacy
+**Status:** Accepted (25 December 2026) · **Principles:** P3, P4 · **Top NFR:** privacy
 
 ## Context
 The assistant answers customers in Egypt and Saudi Arabia and may read the logged-in customer's own order. That data must stay in the customer's country (P3). We have a platform team that can run its own infrastructure.

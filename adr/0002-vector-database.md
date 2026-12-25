@@ -1,6 +1,6 @@
 # ADR-0002: Separate vector database, chat history in PostgreSQL
 
-**Status:** Proposed · **Principles:** P3 · **Top NFR:** correct answers
+**Status:** Accepted (25 December 2026) · **Principles:** P3 · **Top NFR:** correct answers
 
 ## Context
 Policy documents need semantic and keyword search. Chat history needs reliable, ordered records per conversation. These are different workloads.

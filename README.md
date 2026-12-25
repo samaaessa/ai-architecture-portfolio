@@ -10,7 +10,7 @@ The course defines the domain: **E-Commerce & Marketing Automation**. The compan
 **The problem:** customers wait for support to answer questions about policies and refunds, and everyone sees the same products whatever they are interested in.
 
 **What the AI does**
-- **Policy and refund assistant:** answers questions in Arabic and English from approved policy documents, checks the logged-in customer's own order, and submits a refund request.
+- **Policy and refund assistant:** answers questions in Arabic and English from approved policy documents, checks the logged-in customer's own orders, submits a refund request once the customer confirms, and shows its status.
 - **Recommendations:** suggests products in real time while the customer browses.
 
 **What stays with people:** a support agent approves or rejects every refund request.
@@ -48,10 +48,10 @@ The course defines the domain: **E-Commerce & Marketing Automation**. The compan
 ## Progress
 | Section | Status |
 |---------|--------|
-| A. Framing, governance and ADRs | [Drafted](docs/01-framing.md) |
-| B. Architecture and C4 diagrams | [Drafted](docs/02-architecture.md) |
-| C. Data, context and capacity sizing | [Drafted](docs/03-data-context-capacity.md) |
-| D. Security, evals and feedback loop | [Drafted](docs/04-security-evals-feedback.md) |
-| E. Agentic-ready extension hooks | [Drafted](docs/05-agentic-hooks.md) |
+| A. Framing, governance and ADRs | [Done](docs/01-framing.md) |
+| B. Architecture and C4 diagrams | [Done](docs/02-architecture.md) |
+| C. Data, context and capacity sizing | [Done](docs/03-data-context-capacity.md) |
+| D. Security, evals and feedback loop | [Done](docs/04-security-evals-feedback.md) |
+| E. Agentic-ready extension hooks | [Done](docs/05-agentic-hooks.md) |
 | Runnable PoC | [10 of 10 test cases passed](poc/eval_report.md) |
 | Demo video | In progress |
