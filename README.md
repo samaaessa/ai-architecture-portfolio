@@ -46,7 +46,7 @@ The course defines the domain: **E-Commerce & Marketing Automation**. The compan
 | Section | Status |
 |---------|--------|
 | A. Framing, governance and ADRs | [Drafted](docs/01-framing.md) |
-| B. Architecture and C4 diagrams | To do |
+| B. Architecture and C4 diagrams | [Drafted](docs/02-architecture.md) |
 | C. Data, context and capacity sizing | To do |
 | D. Security, evals and feedback loop | To do |
 | E. Agentic-ready extension hooks | To do |
