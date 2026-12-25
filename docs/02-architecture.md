@@ -30,7 +30,7 @@ Searching for the second message alone would find little. The Assistant Service 
 | Technology | Day 1? | Reason | Add it when |
 |---|---|---|---|
 | Fine-tuning | No | Policies change often, and search always uses the latest approved version | Evals show a tone or dialect gap that prompts can't fix |
-| Multiple agents | No | One assistant with two tools covers policy, order and refund questions; more agents add delay and failure points | Round 2 adds separate jobs, such as campaign drafting |
+| Multiple agents | No | One assistant with three tools covers policy, order and refund questions; more agents add delay and failure points | Round 2 adds separate jobs, such as campaign drafting |
 | Kafka | No | A nightly job and direct calls are enough for this traffic | Several systems need the same live events |
 | Feature store | No | One simple recommendation model reads one source | Several models share the same features |
 | Kubernetes | Yes | We run the same services in two countries and the platform team already has the skills | – |
