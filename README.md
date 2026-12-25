@@ -38,7 +38,10 @@ The course defines the domain: **E-Commerce & Marketing Automation**. The compan
 | [docs/](docs/) | The design, section by section. Start with [01-framing.md](docs/01-framing.md). |
 | [adr/](adr/) | Architecture Decision Records, one decision per file. |
 | [diagrams/](diagrams/) | Exported images plus the editable `.drawio` sources. |
-| [capstone/](capstone/) | Final architecture document and slides (PDF). |
+| [capstone/](capstone/) | [Architecture document](capstone/architecture-document.pdf) and [walkthrough slides](capstone/walkthrough-slides.pdf). |
+| [poc/](poc/) | A small working version of [every component](poc/README.md#components), with 10 test cases ([latest results](poc/eval_report.md)). |
+
+**Demo video:** being recorded, link coming shortly
 
 **Earlier version:** the original Session 1 work is on the [session-1 branch](https://github.com/samaaessa/ai-architecture-portfolio/tree/session-1).
 
@@ -47,7 +50,8 @@ The course defines the domain: **E-Commerce & Marketing Automation**. The compan
 |---------|--------|
 | A. Framing, governance and ADRs | [Drafted](docs/01-framing.md) |
 | B. Architecture and C4 diagrams | [Drafted](docs/02-architecture.md) |
-| C. Data, context and capacity sizing | To do |
-| D. Security, evals and feedback loop | To do |
-| E. Agentic-ready extension hooks | To do |
-| Runnable PoC and demo video | To do |
+| C. Data, context and capacity sizing | [Drafted](docs/03-data-context-capacity.md) |
+| D. Security, evals and feedback loop | [Drafted](docs/04-security-evals-feedback.md) |
+| E. Agentic-ready extension hooks | [Drafted](docs/05-agentic-hooks.md) |
+| Runnable PoC | [10 of 10 test cases passed](poc/eval_report.md) |
+| Demo video | In progress |
