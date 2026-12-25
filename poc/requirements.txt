@@ -1,0 +1,6 @@
+openai>=1.50
+scikit-learn>=1.4
+streamlit>=1.35
+qdrant-client>=1.10
+docling>=2.50
+pytest>=8
